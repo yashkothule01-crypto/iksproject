@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raigad Fort – The Throne of the Maratha Empire</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg:         #0d0a06;
+      --surface:    #1a1208;
+      --card:       #221a0e;
+      --saffron:    #e8600a;
+      --gold:       #c9920a;
+      --gold-light: #f0b83a;
+      --cream:      #f2e8d5;
+      --muted:      #9e8c74;
+      --border:     #3a2c18;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--cream);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1.08rem;
+      line-height: 1.85;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px 80px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url("https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Raigad_Fort_1.jpg/1280px-Raigad_Fort_1.jpg")
+                  center 30%/cover no-repeat;
+      filter: brightness(0.28) saturate(0.7);
+      transform: scale(1.04);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 200px;
+      background: linear-gradient(transparent, var(--bg));
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 820px; }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 6px 20px;
+      border-radius: 2px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      font-weight: 900;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 10px;
+      text-shadow: 0 4px 30px rgba(0,0,0,.8);
+    }
+
+    .hero h1 span { color: var(--saffron); }
+
+    .hero-sub {
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-bottom: 40px;
+      opacity: 0.85;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-meta .pill {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .hero-meta .pill strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 1.1rem;
+    }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── IMAGE SECTION ── */
+    .img-wrap {
+      margin: 0 auto 64px;
+      max-width: 820px;
+      position: relative;
+    }
+    .img-wrap img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      display: block;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0,0,0,.7);
+    }
+    .img-wrap figcaption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 12px 18px;
+      background: linear-gradient(transparent, rgba(0,0,0,.8));
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-style: italic;
+      border-radius: 0 0 6px 6px;
+      text-align: right;
+    }
+
+    /* ── ORNAMENT ── */
+    .orn {
+      text-align: center;
+      margin: 48px 0 44px;
+      font-size: 1rem;
+      letter-spacing: 1.2rem;
+      color: var(--gold);
+      opacity: 0.5;
+    }
+
+    /* ── SECTIONS ── */
+    section { margin-bottom: 56px; }
+
+    section h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--saffron);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    section h2::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 22px;
+      background: var(--gold);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    section p {
+      color: #d9ccb8;
+      margin-bottom: 18px;
+      text-align: justify;
+    }
+
+    /* ── BLOCKQUOTE ── */
+    blockquote {
+      border-left: 3px solid var(--saffron);
+      padding: 16px 24px;
+      margin: 28px 0;
+      background: var(--card);
+      border-radius: 0 4px 4px 0;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+    }
+    blockquote cite {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ── FACTS ── */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .fact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .fact-card .icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .fact-card p {
+      font-size: 0.95rem;
+      color: #c8bba6;
+      margin: 0;
+      text-align: left;
+    }
+
+    /* ── TIMELINE STRIP ── */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      border-left: 2px solid var(--border);
+      margin-top: 10px;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -36px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--saffron);
+      border: 2px solid var(--gold);
+    }
+    .timeline-item .year {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+    .timeline-item p {
+      margin: 0;
+      font-size: 0.97rem;
+      color: #c8bba6;
+      text-align: left;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      padding: 40px 24px;
+      font-size: 0.88rem;
+      line-height: 2;
+    }
+    footer .footer-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 8px;
+    }
+    footer .saffron { color: var(--saffron); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .img-wrap img { height: 240px; }
+      .facts-grid { grid-template-columns: 1fr; }
+      .hero-meta { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HERO ── -->
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">Maratha Empire · Maharashtra, India</span>
+      <h1>Raigad <span>Fort</span></h1>
+      <p class="hero-sub">"The Gibraltar of the East" — Throne of Chhatrapati Shivaji Maharaj</p>
+      <div class="hero-meta">
+        <div class="pill"><strong>1030 CE</strong>Originally Built</div>
+        <div class="pill"><strong>1656 CE</strong>Captured by Shivaji</div>
+        <div class="pill"><strong>2,851 ft</strong>Elevation</div>
+        <div class="pill"><strong>1674 CE</strong>Coronation Year</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── IMAGE ── -->
+    <figure class="img-wrap">
+      <img
+        src="https://travelteamindia.com/images/20-RAIGAD.png"
+        alt="Raigad Fort perched on a cliff in Maharashtra, India"
+      />
+      <figcaption>Raigad Fort, Raigad District, Maharashtra &nbsp;|&nbsp; © Wikimedia Commons</figcaption>
+    </figure>
+
+    <div class="orn">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+    <!-- ── WHAT IS IT ── -->
+    <section>
+      <h2>What Is Raigad Fort?</h2>
+      <p>
+        Raigad Fort is one of the most celebrated and historically significant hill forts in India, perched atop a
+        steep, isolated mesa in the Sahyadri mountain range of Maharashtra. Rising 2,851 feet above sea level and
+        accessible only by a single narrow pathway — or today, a ropeway — the fort was virtually impregnable and
+        earned the awe-inspiring nickname <em>"the Gibraltar of the East"</em> from the British.
+      </p>
+      <p>
+        More than just a military stronghold, Raigad was the soul of the Maratha Empire. It was here that the great
+        Maratha warrior-king Chhatrapati Shivaji Maharaj was crowned in a magnificent ceremony in 1674 CE, establishing
+        an independent Hindu sovereign state in the Deccan and defying the mighty Mughal Empire. The fort contains
+        the ruins of a royal palace, marketplace, granaries, water cisterns, temples, and the samadhi (tomb) of
+        Shivaji Maharaj himself.
+      </p>
+    </section>
+
+    <!-- ── LOCATION & HISTORY ── -->
+    <section>
+      <h2>Location &amp; History</h2>
+      <p>
+        Raigad Fort is situated in the Raigad district of Maharashtra, roughly 25 km from the town of Mahad and
+        about 170 km south of Mumbai. It stands sentinel over the Sahyadri hills, surrounded by deep valleys and
+        dense forests that made it a natural fortress even before a single stone was laid.
+      </p>
+      <p>
+        The fort was originally constructed around <strong>1030 CE</strong> by a local chieftain named
+        Chandrarao More and was known as Rairi. Shivaji Maharaj captured it from the Mores in <strong>1656 CE</strong>
+        and immediately recognised its strategic genius. He spent considerable resources rebuilding and expanding the
+        fort, constructing over 300 structures within its walls, including the grand Raj Darbar (royal court), the
+        Jagadishwar Temple, and a bustling bazaar street. In <strong>1674 CE</strong>, Raigad became the capital of
+        the Maratha Kingdom, a distinction it held until Shivaji's death in 1680 CE.
+      </p>
+      <p>
+        After Shivaji's passing, the fort changed hands multiple times. The Mughals under Aurangzeb captured it
+        briefly in 1689 CE. It was later held by the Marathas again, before ultimately falling to the British East
+        India Company in <strong>1818 CE</strong> during the Third Anglo-Maratha War. The British, fearing its
+        symbolism, largely dismantled its structures — but the ruins that remain still radiate an unmistakable
+        grandeur.
+      </p>
+
+      <blockquote>
+        "Raigad is not merely a fort — it is the heartbeat of Maratha pride, and every stone here breathes the courage of Shivaji."
+        <cite>— Maharashtra cultural historians</cite>
+      </blockquote>
+    </section>
+
+    <!-- ── HISTORICAL IMPORTANCE ── -->
+    <section>
+      <h2>Historical Importance</h2>
+      <p>
+        Raigad Fort holds a place of extraordinary importance in Indian history. The coronation of Shivaji Maharaj
+        on <strong>June 6, 1674</strong> was not merely a royal ceremony — it was a political and cultural declaration
+        of independence. At a time when much of India was under Mughal dominion, Shivaji established a sovereign
+        state built on principles of Swarajya (self-rule), religious tolerance, and administrative excellence. Raigad
+        was the living symbol of that defiance.
+      </p>
+      <p>
+        The fort also represents one of the finest examples of Maratha military architecture. Its designers exploited
+        every natural advantage — sheer cliff faces, concealed cisterns holding enough water to survive a year-long
+        siege, and strategically placed bastions commanding 360-degree views of the surrounding valleys. The urban
+        planning within the fort, including a 25-shop market street and a separate royal quarter, reveals a
+        sophisticated civil administration ahead of its time.
+      </p>
+      <p>
+        Today, Raigad is a place of deep reverence for millions of Maharashtrians. The samadhi of Shivaji Maharaj —
+        a simple but dignified stone memorial — draws pilgrims and history enthusiasts from across India and the world.
+        The fort is maintained by the Archaeological Survey of India and remains one of Maharashtra's most visited
+        heritage sites.
+      </p>
+    </section>
+
+    <!-- ── TIMELINE ── -->
+    <section>
+      <h2>A Brief Timeline</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="year">c. 1030 CE</div>
+          <p>Fort originally built by local chieftain Chandrarao More; known as Rairi.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">1656 CE</div>
+          <p>Shivaji Maharaj captures Rairi from the Mores and begins massive reconstruction.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">1674 CE</div>
+          <p>Shivaji is crowned Chhatrapati at Raigad; it becomes the capital of the Maratha Kingdom.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">1680 CE</div>
+          <p>Death of Shivaji Maharaj. His samadhi is consecrated within the fort.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">1689 CE</div>
+          <p>Mughal forces under Aurangzeb briefly capture the fort after a prolonged siege.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">1818 CE</div>
+          <p>British East India Company captures Raigad; many structures are dismantled.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="year">Present Day</div>
+          <p>Protected by the Archaeological Survey of India; accessible via ropeway and trekking trail.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FACTS ── -->
+    <section>
+      <h2>Interesting Facts About Raigad Fort</h2>
+      <div class="facts-grid">
+        <div class="fact-card">
+          <div class="icon">🏔️</div>
+          <p>Raigad rises <strong>2,851 feet</strong> above sea level and is surrounded by near-vertical cliff faces, making it one of the most naturally defended forts in India.</p>
+        </div>
+        <div class="fact-card">
+          <div class="icon">👑</div>
+          <p>The coronation of Shivaji Maharaj on <strong>June 6, 1674</strong> was attended by over 50,000 guests, with scholar Gaga Bhatt from Varanasi presiding over the ceremony.</p>
+        </div>
+        <div class="fact-card">
+          <div class="icon">🏪</div>
+          <p>Within the fort walls, Shivaji built a <strong>market street with 25 shops</strong> — evidence of a fully self-sufficient royal capital with its own thriving economy.</p>
+        </div>
+        <div class="fact-card">
+          <div class="icon">💧</div>
+          <p>The fort had an advanced <strong>rainwater harvesting system</strong> with large tanks capable of storing enough water to sustain the garrison through a year-long siege.</p>
+        </div>
+        <div class="fact-card">
+          <div class="icon">🚡</div>
+          <p>A modern <strong>ropeway (cable car)</strong> now connects the base to the fort top, replacing the gruelling 1,400-step climb that once took hours to complete.</p>
+        </div>
+        <div class="fact-card">
+          <div class="icon">🪦</div>
+          <p>The <strong>samadhi (tomb) of Shivaji Maharaj</strong> within the fort is deeply venerated, visited by thousands of devotees on Shiv Jayanti each year.</p>
+        </div>
+        <div class="fact-card">
+          <div class="icon">🏛️</div>
+          <p>At its height, the fort contained over <strong>300 structures</strong> including palaces, temples, granaries, stables, and a court of justice — an entire city on a mountaintop.</p>
+        </div>
+        <div class="fact-card">
+          <div class="icon">⚔️</div>
+          <p>The approach path to the fort's main gate was so narrow that <strong>only one person could pass at a time</strong>, making any frontal military assault almost impossible.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="orn">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <span class="footer-title">Raigad Fort — Maharashtra, India</span>
+    Capital of the Maratha Empire &nbsp;·&nbsp; Est. c. 1030 CE &nbsp;·&nbsp;
+    <span class="saffron">Throne of Chhatrapati Shivaji Maharaj</span>
+    <br />
+    Protected by the Archaeological Survey of India &nbsp;|&nbsp;
+    Images sourced from Wikimedia Commons (CC BY-SA). Created for educational purposes.
+  </footer>
+
+</body>
+</html>
